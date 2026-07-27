@@ -1,0 +1,40 @@
+【重要】最初にApp.jsのAPI_BASE_URLを自分のWi-Fi IPv4へ変更してください。
+例: const API_BASE_URL = 'http://192.168.11.4:8000';
+
+1. Django
+cd emotion-backend
+python -m pip install -r requirements.txt
+
+※以前のdb.sqlite3がある場合、モデル構成が違うため削除してください。
+Windows: del db.sqlite3
+
+python manage.py migrate
+python manage.py runserver 0.0.0.0:8000
+
+2. Expo（別ターミナル）
+cd emotion-frontend
+npm install
+npx expo start --lan --clear
+
+3. 操作
+日記画面で日付・感情・本文を入力
+「SNSに公開する」をON
+保存
+SNSタブを開く（または下へ引っ張って更新）
+
+主な修正
+・日記とSNSを同じDiaryテーブルに統一
+・is_public=trueの日記だけSNS表示
+・ユーザーIDごとに日記取得・削除・件数・分析を分離
+・画像付きFormData保存にDjango側を対応
+・初期登録情報をApp.jsへ正しく渡すよう修正
+
+
+【今回の追加機能】
+・いいねはユーザーごとに1回だけです。
+・白いハートを押すといいね、赤いハートをもう一度押すと解除されます。
+・公開設定は「はい」「いいえ」から選択します。初期値は「いいえ」です。
+
+【既にDBがある場合】
+python manage.py migrate
+を実行してください。0002_diarylike.py が適用されます。
